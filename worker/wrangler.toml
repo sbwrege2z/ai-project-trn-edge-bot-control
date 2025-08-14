@@ -1,0 +1,4 @@
+name = "trn-anon-cache"
+main = "src/worker.js"
+compatibility_date = "2025-08-14"
+# Add secrets with: wrangler secret put JWT_SECRET   (or JWT_PUBLIC_KEY for RS256)

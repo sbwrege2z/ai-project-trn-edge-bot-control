@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "name": "Allow verified bots",
+      "expression": "cf.client.bot",
+      "action": "allow",
+      "enabled": true
+    },
+    {
+      "name": "Rate limit .asp (non-bots)",
+      "expression": "(http.request.uri.path contains \".asp\") and not cf.client.bot",
+      "action": "rate_limit",
+      "threshold": "60 req / 10s / IP",
+      "mitigation": "managed_challenge",
+      "enabled": true
+    },
+    {
+      "name": "Challenge AI crawlers by UA (optional)",
+      "expression": "lower(http.user_agent) contains \"gptbot\" or lower(http.user_agent) contains \"anthropic-ai\" or lower(http.user_agent) contains \"perplexitybot\"",
+      "action": "managed_challenge",
+      "enabled": false
+    }
+  ]
+}
